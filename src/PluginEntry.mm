@@ -84,7 +84,8 @@ static void cmdRun(void) { dbgPanelDoResume(DbgpRunRun); }
 static void cmdStop(void) { dbgPanelDoResume(DbgpRunStop); }
 static void cmdEval(void) { dbgPanelDoEval(); }
 static void cmdToggleBreakpoint(void) {
-    if (!dbgPanelExists()) showDebuggerPanel();   // breakpoints live in the panel
+    // Windows parity: only active once the Debugger has been opened (keeps a
+    // bare breakpoint toggle from silently starting the network listener).
     dbgPanelToggleBreakpointAtCaret();
 }
 static void cmdLocalContext(void) { showDebuggerPanel(); dbgPanelShowTab(1); }
