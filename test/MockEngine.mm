@@ -196,13 +196,13 @@ static NSString *b64(NSString *s) {
         _runCount++;
         if (_runCount >= 3) {
             [self sendFrame:resp(@" status=\"stopped\" reason=\"ok\"></response>") split:NO];
-            dispatch_async(_queue, ^{ usleep(50000); [self disconnect]; });
+            dispatch_async(_queue, ^{ usleep(50000); [self engineClosed]; });
         } else {
             [self sendFrame:resp(@" status=\"break\" reason=\"ok\"></response>") split:NO];
         }
     } else if ([cmd isEqualToString:@"stop"]) {
         [self sendFrame:resp(@" status=\"stopped\" reason=\"ok\"></response>") split:NO];
-        dispatch_async(_queue, ^{ usleep(50000); [self disconnect]; });
+        dispatch_async(_queue, ^{ usleep(50000); [self engineClosed]; });
     } else if ([cmd isEqualToString:@"stack_get"]) {
         [self sendFrame:resp([NSString stringWithFormat:
             @"><stack level=\"0\" type=\"file\" filename=\"%@\" lineno=\"%ld\" "
