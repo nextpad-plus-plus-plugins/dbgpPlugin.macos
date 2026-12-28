@@ -37,7 +37,7 @@ tab.
 No modals appear at any point (eval/config dialogs are not exercised in-app —
 the eval path is covered by the offline loopback test).
 
-## Expected PASS list (19) — fill in after the run
+## Expected PASS list (22) — orchestrator fills in the result after the run
 
 - menu 'Debugger' / 'Toggle Breakpoint' / 'Config' present (3)
 - DOOPEN fixture
